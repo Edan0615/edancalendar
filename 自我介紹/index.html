@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黃帟榳 Edan | 個人簡介 PPT</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Modal Style */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 3rem;
+            max-width: 600px;
+            width: 90%;
+            transform: scale(0.9);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <!-- Progress Top Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-gray-100 z-[110]">
+        <div id="progress-bar" class="h-full bg-black transition-all duration-300 w-0"></div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots" id="nav-dots"></div>
+
+    <!-- Modal for Slide 6 -->
+    <div class="modal-overlay" id="question-modal">
+        <div class="modal-content relative shadow-2xl">
+            <button class="absolute top-8 right-8 text-gray-300 hover:text-black transition-colors" id="close-modal">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+            <span class="badge mb-4">Diagnostic Questions</span>
+            <h3 class="text-3xl font-black mb-8 text-black font-outfit">深度諮詢引導問題</h3>
+            <ul class="space-y-6">
+                <li class="flex gap-4 items-start">
+                    <div class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></div>
+                    <div>
+                        <p class="font-bold text-black">審美與設計原點</p>
+                        <p class="text-gray-500 text-sm">你熱愛「美的事物」嗎？UI/UX 核心在於視覺與體驗。是否有美術背景？如何評估自己對色彩與版型的敏感度？</p>
+                    </div>
+                </li>
+                <li class="flex gap-4 items-start">
+                    <div class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></div>
+                    <div>
+                        <p class="font-bold text-black">工程與設計的交鋒</p>
+                        <p class="text-gray-500 text-sm">身為資工背景，在邏輯嚴謹的遊戲開發與感性導向的介面設計之間，你目前感知的拉扯或吸引力為何？</p>
+                    </div>
+                </li>
+                <li class="flex gap-4 items-start">
+                    <div class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></div>
+                    <div>
+                        <p class="font-bold text-black">互動實作的野心</p>
+                        <p class="text-gray-500 text-sm">既然具備寫程式能力，你是否打算將設計稿直接手寫轉化為高度還原的互動代碼？這將是你極大的市場競爭力。</p>
+                    </div>
+                </li>
+                <li class="flex gap-4 items-start">
+                    <div class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></div>
+                    <div>
+                        <p class="font-bold text-black">高價值職涯定位</p>
+                        <p class="text-gray-500 text-sm">你追求的是單純的「介面設計師」，還是想成為那種「懂設計、能優化產品邏輯、且能落實技術」的頂尖全端人才？</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <div class="slides-wrapper" id="slides-wrapper">
+
+            <!-- Slide 1: Hero -->
+            <section class="slide" id="slide-1">
+                <div class="slide-content grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-8 text-left">
+                        <div class="badge mb-6">全端教育科技專家 | EdTech Specialist</div>
+                        <h1 class="text-8xl font-black mb-8 text-black font-outfit leading-tight slide-title">
+                            黃帟榳 <span class="text-gray-300">/</span><br>Edan Huang
+                        </h1>
+                        <p class="text-3xl text-gray-500 mb-12 max-w-3xl leading-relaxed slide-desc">
+                            透過溫柔的科技，將<br>
+                            <span class="text-black font-semibold">「習得無助感」</span>轉化為<span
+                                class="text-black font-semibold">「建構主義賦能」</span>。
+                        </p>
+                        <div class="flex items-center gap-6 slide-btn">
+                            <div
+                                class="px-8 py-4 bg-black text-white rounded-full font-medium hover:bg-gray-800 transition-all cursor-pointer">
+                                了解更多 <i class="fa-solid fa-arrow-down ml-2"></i>
+                            </div>
+                            <div class="text-gray-400 font-outfit tracking-widest text-sm uppercase">Slide To Explore
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 space-y-4 slide-personality">
+                        <div class="premium-card p-6 bg-white shadow-lg border border-gray-50">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div
+                                    class="w-10 h-10 bg-blue-50 text-accent rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">MBTI</span>
+                            </div>
+                            <h3 class="text-2xl font-black font-outfit text-black">INFP</h3>
+                            <p class="text-gray-400 text-xs italic">Mediator - The Idealist</p>
+                        </div>
+                        <div class="premium-card p-6 bg-white shadow-lg border border-gray-50">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div
+                                    class="w-10 h-10 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-fingerprint"></i>
+                                </div>
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Enneagram</span>
+                            </div>
+                            <h3 class="text-2xl font-black font-outfit text-black">4w3</h3>
+                            <p class="text-gray-400 text-xs italic">Individualist with a dash of ambition</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Experience -->
+            <section class="slide bg-gray-50" id="slide-2">
+                <div class="slide-content text-center">
+                    <span class="badge">工作經歷 Career</span>
+                    <h2 class="text-5xl font-bold mb-16 font-outfit">Professional Footprint</h2>
+                    <div class="space-y-4 max-w-5xl mx-auto text-left">
+                        <div
+                            class="flex items-center gap-10 p-8 bg-white hover:shadow-xl rounded-[2rem] transition-all border border-transparent hover:border-gray-100">
+                            <div class="w-32 font-bold text-gray-300 text-sm font-outfit uppercase">2026 - PRES</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold font-outfit text-black">上海交通大學(博士生專案)</h3>
+                                <p class="text-gray-500">技術策略顧問 | 智慧鄉村 AI 驅動資源知識圖譜建構</p>
+                            </div>
+                            <div class="hidden md:block text-accent font-medium">Strategic Expert</div>
+                        </div>
+                        <div
+                            class="flex items-center gap-10 p-8 bg-white hover:shadow-xl rounded-[2rem] transition-all border border-transparent hover:border-gray-100">
+                            <div class="w-32 font-bold text-gray-300 text-sm font-outfit uppercase">2026 - PRES</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold font-outfit text-black">墨宇股份有限公司</h3>
+                                <p class="text-gray-500">技術顧問 | 引導學生完成 Web 應用開發全生命週期</p>
+                            </div>
+                            <div class="hidden md:block text-accent font-medium">Mentor</div>
+                        </div>
+                        <div
+                            class="flex items-center gap-10 p-8 bg-white hover:shadow-xl rounded-[2rem] transition-all border border-transparent hover:border-gray-100">
+                            <div class="w-32 font-bold text-gray-300 text-sm font-outfit uppercase">2020 - PRES</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold font-outfit text-black">工作室 Founder</h3>
+                                <p class="text-gray-500">獨立開發發布多款 Vue + Laravel 適性學習產品</p>
+                            </div>
+                            <div class="hidden md:block text-accent font-medium">Full Stack Studio</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Academic Path -->
+            <section class="slide" id="slide-3">
+                <div class="slide-content">
+                    <span class="badge">學術經歷 Education</span>
+                    <h2 class="text-5xl font-bold mb-12 font-outfit text-center">Academic Path</h2>
+                    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                        <div class="space-y-6 relative">
+                            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-4">The Journey</h3>
+                            <div class="absolute left-[23px] top-12 bottom-4 w-0.5 bg-gray-200 z-0"></div>
+                            <div class="academic-step relative z-10 flex gap-6 opacity-0 transform translate-x-10">
+                                <div
+                                    class="w-12 h-12 shrink-0 bg-white border-2 border-gray-100 rounded-full flex items-center justify-center text-gray-400 shadow-sm">
+                                    <i class="fa-solid fa-person-swimming"></i>
+                                </div>
+                                <div class="premium-card p-5 bg-white flex-1">
+                                    <h4 class="text-lg font-bold mb-1 text-black">學生運動員 (游泳選手)</h4>
+                                    <p class="text-gray-500 text-xs leading-relaxed">十年的競技生涯塑造了自律與耐力，教會我「複利的力量」。</p>
+                                </div>
+                            </div>
+                            <div class="academic-step relative z-10 flex gap-6 opacity-0 transform translate-x-10">
+                                <div
+                                    class="w-12 h-12 shrink-0 bg-white border-2 border-gray-100 rounded-full flex items-center justify-center text-gray-400 shadow-sm">
+                                    <i class="fa-solid fa-anchor"></i>
+                                </div>
+                                <div class="premium-card p-5 bg-white flex-1">
+                                    <h4 class="text-lg font-bold mb-1 text-black">國立大學</h4>
+                                    <p class="text-gray-500 text-xs leading-relaxed">在此階段奠定了扎實的邏輯基礎，隨後為追求國際化環境而轉軌。</p>
+                                </div>
+                            </div>
+                            <div class="academic-step relative z-10 flex gap-6 opacity-0 transform translate-x-10">
+                                <div
+                                    class="w-12 h-12 shrink-0 bg-accent text-white rounded-full flex items-center justify-center text-lg shadow-lg">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div class="premium-card p-5 bg-white flex-1 border-l-4 border-l-accent">
+                                    <h4 class="text-lg font-bold mb-1 font-outfit">European University (Germany)</h4>
+                                    <p class="text-accent font-medium text-xs mb-2">BS in Computer Science (Current)</p>
+                                    <p class="text-gray-500 text-xs leading-relaxed">全外語環境下接受歐洲計算機科學大綱訓練。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-4">Future & Ongoing
+                            </h3>
+                            <div class="academic-step relative z-10 opacity-0 transform translate-x-10">
+                                <div
+                                    class="premium-card p-8 bg-blue-50/50 border-dashed border-2 border-blue-100 flex flex-col gap-4">
+                                    <div class="flex items-center justify-between">
+                                        <div
+                                            class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-blue-600 shadow-sm text-xl">
+                                            <i class="fa-solid fa-graduation-cap"></i>
+                                        </div>
+                                        <span
+                                            class="px-3 py-1 bg-blue-100 text-blue-700 rounded-md text-[10px] font-bold uppercase tracking-widest">Future
+                                            Target</span>
+                                    </div>
+                                    <h4 class="text-xl font-bold mb-1 font-outfit text-blue-900">Georgia Institute of
+                                        Technology</h4>
+                                    <p class="text-blue-900/40 text-xs leading-relaxed">規劃專攻「互動智能 (Interactive
+                                        Intelligence)」。</p>
+                                </div>
+                            </div>
+                            <div class="academic-step relative z-10 opacity-0 transform translate-x-10">
+                                <div class="premium-card p-8 bg-red-50/30 border border-red-50 flex flex-col gap-4">
+                                    <div class="flex items-center justify-between">
+                                        <div
+                                            class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-red-600 shadow-sm text-xl">
+                                            <i class="fa-solid fa-chart-pie"></i>
+                                        </div>
+                                        <span
+                                            class="px-3 py-1 bg-red-100 text-red-700 rounded-md text-[10px] font-bold uppercase tracking-widest">Ongoing
+                                            Program</span>
+                                    </div>
+                                    <h4 class="text-xl font-bold mb-1 font-outfit text-red-900">MITx MicroMasters®</h4>
+                                    <p class="text-red-700/60 font-medium text-xs">Statistics and Data Science</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Projects & Tech Stack -->
+            <section class="slide bg-gray-50" id="slide-4">
+                <div class="slide-content">
+                    <span class="badge">作品展現 Projects</span>
+                    <h2 class="text-5xl font-bold mb-12 font-outfit text-center">Selected Works & Tech Stack</h2>
+                    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 text-left">
+                        <div class="lg:col-span-7 space-y-6 text-left">
+                            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4"><i
+                                    class="fa-solid fa-folder-open mr-2"></i>Key Projects</h3>
+                            <div class="premium-card p-6 bg-white hover:bg-black group transition-all duration-500">
+                                <h4 class="text-xl font-bold group-hover:text-white">貝貝主網站 (Bearbei)</h4>
+                                <p class="text-gray-500 group-hover:text-gray-400 text-sm leading-relaxed">
+                                    紀錄教育賦能工具的起點，整合個人化閃卡與學習模式。</p>
+                            </div>
+                            <div class="premium-card p-6 bg-white hover:bg-black group transition-all duration-500">
+                                <h4 class="text-xl font-bold group-hover:text-white">小熊考古王</h4>
+                                <p class="text-gray-500 group-hover:text-gray-400 text-sm leading-relaxed">
+                                    將台灣歷屆試題轉化為冒險旅途。備考過程充滿能量。</p>
+                            </div>
+                            <div class="premium-card p-6 bg-white hover:bg-black group transition-all duration-500">
+                                <h4 class="text-xl font-bold group-hover:text-white">BearMedia</h4>
+                                <p class="text-gray-500 group-hover:text-gray-400 text-sm leading-relaxed">
+                                    專為玩偶愛好者開發的社群應用。保留一絲溫厚的展示空間。</p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 space-y-8">
+                            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4"><i
+                                    class="fa-solid fa-layer-group mr-2"></i>Tech Stack</h3>
+                            <div class="space-y-4">
+                                <p class="text-xs font-bold text-accent uppercase tracking-widest text-left">Frontend
+                                    Mastery</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <div
+                                        class="px-3 py-2 bg-white rounded-xl border border-gray-100 flex items-center gap-2 shadow-sm">
+                                        <i class="fa-brands fa-vuejs text-[#42b883]"></i>
+                                        <span class="text-xs font-bold font-outfit text-black">Vue.js</span>
+                                    </div>
+                                    <div
+                                        class="px-3 py-2 bg-white rounded-xl border border-gray-100 flex items-center gap-2 shadow-sm text-blue-600">
+                                        <i class="fa-brands fa-bootstrap"></i>
+                                        <span class="text-xs font-bold font-outfit text-black">Bootstrap</span>
+                                    </div>
+                                    <div
+                                        class="px-3 py-2 bg-white rounded-xl border border-gray-100 flex items-center gap-2 shadow-sm text-cyan-500">
+                                        <i class="fa-solid fa-wind"></i>
+                                        <span class="text-xs font-bold font-outfit text-black">Tailwind</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest text-left">Backend &
+                                    Systems</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <div
+                                        class="px-3 py-2 bg-white rounded-xl border border-gray-100 flex items-center gap-2 shadow-sm text-[#FF2D20]">
+                                        <i class="fa-brands fa-laravel"></i>
+                                        <span class="text-xs font-bold font-outfit text-black">Laravel</span>
+                                    </div>
+                                    <div
+                                        class="px-3 py-2 bg-white rounded-xl border border-gray-100 flex items-center gap-2 shadow-sm text-[#777BB4]">
+                                        <i class="fa-brands fa-php"></i>
+                                        <span class="text-xs font-bold font-outfit text-black">PHP</span>
+                                    </div>
+                                    <div
+                                        class="px-3 py-2 bg-white rounded-xl border border-gray-100 flex items-center gap-2 shadow-sm text-[#178600]">
+                                        <span class="text-xs font-bold font-outfit text-black">C#</span>
+                                    </div>
+                                    <div
+                                        class="px-3 py-2 bg-white rounded-xl border border-gray-100 flex items-center gap-2 shadow-sm text-[#007396]">
+                                        <i class="fa-brands fa-java"></i>
+                                        <span class="text-xs font-bold font-outfit text-black">Java</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Consultation Agenda -->
+            <section class="slide" id="slide-5">
+                <div class="slide-content max-w-6xl mx-auto">
+                    <span class="badge mb-8">首次諮詢 Agenda</span>
+                    <h2 class="text-7xl font-black mb-16 font-outfit text-black tracking-tight text-center">Consultation
+                        Session</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div
+                            class="premium-card p-10 bg-white border border-gray-100 flex flex-col items-center text-center">
+                            <div
+                                class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center font-black text-2xl mb-8 shadow-xl">
+                                1</div>
+                            <h4 class="font-bold text-xl mb-4 text-black">建立連結</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">互相認識背景與遠景<br>建立信任的教育契機</p>
+                        </div>
+                        <div
+                            class="premium-card p-10 bg-white border border-gray-100 flex flex-col items-center text-center">
+                            <div
+                                class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center font-black text-2xl mb-8 shadow-xl">
+                                2</div>
+                            <h4 class="font-bold text-xl mb-4 text-black">需求診斷</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">深入探索學習痛點<br>精準定位真實成長需求</p>
+                        </div>
+                        <div
+                            class="premium-card p-10 bg-white border border-gray-100 flex flex-col items-center text-center">
+                            <div
+                                class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center font-black text-2xl mb-8 shadow-xl">
+                                3</div>
+                            <h4 class="font-bold text-xl mb-4 text-black">課程導覽</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">專屬 6 週成長藍圖<br>量身定制的深度轉型計劃</p>
+                        </div>
+                        <div
+                            class="premium-card p-10 bg-white border border-gray-100 flex flex-col items-center text-center">
+                            <div
+                                class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center font-black text-2xl mb-8 shadow-xl">
+                                4</div>
+                            <h4 class="font-bold text-xl mb-4 text-black">後續安排</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">確認首次上課時間<br>交待課前思考與發想任務</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Student Portrait -->
+            <section class="slide bg-black text-white" id="slide-6">
+                <div class="slide-content max-w-6xl mx-auto py-8">
+                    <span class="badge bg-white/10 text-white/60 mb-6 border-none uppercase tracking-widest">Student
+                        Portrait / Case Study</span>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        <div class="lg:col-span-4 text-left">
+                            <div class="mb-6">
+                                <h3 class="text-4xl font-black font-outfit mb-2 text-white">資工系同學</h3>
+                                <p class="text-accent font-bold tracking-[0.3em] uppercase text-xs mb-8">Computer
+                                    Science Major</p>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3 text-white/40">
+                                        <i class="fa-solid fa-briefcase w-4"></i>
+                                        <span class="text-xs">目前職稱：遊戲開發工程師 (Game Dev)</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-white/40">
+                                        <i class="fa-solid fa-bullseye w-4"></i>
+                                        <span class="text-xs">轉職目標：UI/UX 產品設計師</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Modal Trigger Button -->
+                            <button id="open-questions"
+                                class="px-6 py-3 bg-accent text-white rounded-full font-bold hover:bg-blue-600 transition-all shadow-lg flex items-center gap-3 text-sm">
+                                <i class="fa-solid fa-clipboard-question"></i> 啟動深度診斷問題
+                            </button>
+                        </div>
+                        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                            <div class="p-6 rounded-[2.5rem] bg-white/5 border border-white/10">
+                                <h4 class="text-xs font-bold text-accent uppercase tracking-widest mb-4">Learning
+                                    Analysis</h4>
+                                <div class="space-y-6">
+                                    <div>
+                                        <p class="text-[9px] text-white/20 uppercase mb-1">Personality / Style</p>
+                                        <p class="text-xs leading-relaxed text-white/70">需要外部督促與提醒。目前處於生存壓力下的自主學習狀態。</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[9px] text-white/20 uppercase mb-1">Time Commitment</p>
+                                        <div class="space-y-2">
+                                            <div class="flex justify-between items-end">
+                                                <span class="text-[10px] text-white/40 italic">週初階段</span>
+                                                <span class="text-base font-bold">5-6 <span
+                                                        class="text-[9px] font-normal opacity-50">Hrs/Wk</span></span>
+                                            </div>
+                                            <div class="flex justify-between items-end">
+                                                <span class="text-[10px] text-white/40 italic">週末/後期</span>
+                                                <span class="text-base font-bold text-accent">15 <span
+                                                        class="text-[9px] font-normal opacity-50">Hrs/Wk</span></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 rounded-[2.5rem] bg-accent text-white shadow-xl">
+                                <h4 class="text-xs font-bold text-white/60 uppercase tracking-widest mb-4">Course
+                                    Project</h4>
+                                <div class="mb-6">
+                                    <h5 class="text-xl font-black mb-1">Redesign App/Web</h5>
+                                    <p class="text-white/60 text-[10px]">專屬專案主題</p>
+                                </div>
+                                <p class="text-xs leading-relaxed font-medium">從資工專業出發，結合 UX 理性邏輯。目標達成每月 <span
+                                        class="bg-black/20 px-2 py-1 rounded">10,000+ NTD</span> 的接案獲利能力。</p>
+                            </div>
+
+                            <!-- Canva Embed Section -->
+                            <div class="md:col-span-2 mt-2">
+                                <div
+                                    style="position: relative; width: 100%; height: 0; padding-top: 52%;
+                                    padding-bottom: 0; box-shadow: 0 10px 30px 0 rgba(0,0,0,0.4); overflow: hidden;
+                                    border-radius: 2rem; border: 1px solid rgba(255,255,255,0.05); will-change: transform;">
+                                    <iframe loading="lazy"
+                                        style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+                                        src="https://www.canva.com/design/DAHCUd23A-Q/bqauPmnOH9DlKY9KtcthtQ/view?embed"
+                                        allowfullscreen="allowfullscreen" allow="fullscreen">
+                                    </iframe>
+                                </div>
+                                <div
+                                    class="mt-3 text-white/20 text-[9px] flex items-center justify-between font-outfit uppercase tracking-widest">
+                                    <span>Personalized Learning Schedule</span>
+                                    <a href="https://www.canva.com/design/DAHCUd23A-Q/bqauPmnOH9DlKY9KtcthtQ/view?utm_content=DAHCUd23A-Q&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+                                        target="_blank" rel="noopener"
+                                        class="hover:text-accent transition-all text-[10px]">
+                                        盛安-預計學習時間表 (概覽) <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Course Delivery Mode -->
+            <section class="slide" id="slide-7">
+                <div class="slide-content max-w-6xl mx-auto py-6">
+                    <div class="text-center mb-8">
+                        <span class="badge mb-3">上課模式 Course Mode</span>
+                        <h2 class="text-4xl font-black font-outfit text-black tracking-tight">How We Learn Together</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <!-- Left: Core Stats (4 Cols) -->
+                        <div class="lg:col-span-4 flex flex-col gap-4">
+                            <div
+                                class="flex-1 p-5 rounded-[2rem] bg-gray-50 flex items-center gap-4 border border-transparent hover:border-gray-200 transition-all">
+                                <div
+                                    class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-accent text-lg shrink-0">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-black">三個月學程</h4>
+                                    <p class="text-gray-400 text-[10px]">系統化專業提升週期</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 p-5 rounded-[2rem] bg-gray-50 flex items-center gap-4 border border-transparent hover:border-gray-200 transition-all">
+                                <div
+                                    class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-purple-500 text-lg shrink-0">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-black">隔週面授制</h4>
+                                    <p class="text-gray-400 text-[10px]">每兩週面授一次 (1h)</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 p-5 rounded-[2rem] bg-gray-50 flex items-center gap-4 border border-transparent hover:border-gray-200 transition-all">
+                                <div
+                                    class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-green-500 text-lg shrink-0">
+                                    <i class="fa-solid fa-rocket"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-black">自主開發週期</h4>
+                                    <p class="text-gray-400 text-[10px]">充足的實作空間</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Modes & Philosophy (8 Cols) -->
+                        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Type A -->
+                            <div
+                                class="p-8 rounded-[2.5rem] bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <div
+                                            class="px-2 py-0.5 bg-accent/10 text-accent rounded text-[9px] font-bold uppercase tracking-widest">
+                                            Type A</div>
+                                        <h4 class="text-xl font-black text-black">知識傳遞模式</h4>
+                                    </div>
+                                    <p class="text-gray-500 text-xs leading-relaxed">
+                                        針對系統邏輯與 UX 理論。我會準備互動網頁或 PPT 以直觀方式解構，確保掌握核心原理。
+                                    </p>
+                                </div>
+                                <div class="flex gap-4 mt-6 opacity-20 text-sm">
+                                    <i class="fa-solid fa-file-powerpoint"></i>
+                                    <i class="fa-solid fa-code"></i>
+                                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                </div>
+                            </div>
+
+                            <!-- Type B -->
+                            <div
+                                class="p-8 rounded-[2.5rem] bg-black text-white hover:shadow-2xl transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <div
+                                            class="px-2 py-0.5 bg-white/10 text-white/40 rounded text-[9px] font-bold uppercase tracking-widest">
+                                            Type B</div>
+                                        <h4 class="text-xl font-black">實戰共寫模式</h4>
+                                    </div>
+                                    <p class="text-white/50 text-xs leading-relaxed">
+                                        針對代碼 Debug。我們透過 TeamViewer 協作。邊寫邊演示優雅的程式邏輯。
+                                    </p>
+                                </div>
+                                <div class="flex gap-4 mt-6 text-accent/50 text-sm">
+                                    <i class="fa-solid fa-keyboard"></i>
+                                    <i class="fa-solid fa-terminal"></i>
+                                    <i class="fa-solid fa-display"></i>
+                                </div>
+                            </div>
+
+                            <!-- Philosophy Integrated -->
+                            <div class="md:col-span-2 pt-6 mt-2 border-t border-gray-100 grid grid-cols-2 gap-8">
+                                <div class="flex gap-3">
+                                    <i class="fa-solid fa-heart text-rose-500 mt-1"></i>
+                                    <div>
+                                        <h5 class="text-sm font-bold text-black uppercase tracking-wider mb-1">溫柔陪伴</h5>
+                                        <p class="text-gray-400 text-[10px] leading-snug">從焦慮中接住你，提供情緒支持與指引。</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <i class="fa-solid fa-cubes text-blue-500 mt-1"></i>
+                                    <div>
+                                        <h5 class="text-sm font-bold text-black uppercase tracking-wider mb-1">建構主義</h5>
+                                        <p class="text-gray-400 text-[10px] leading-snug">引導式問題協助你在大腦中建構邏輯。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Main Script -->
+    <script>
+        $(document).ready(function () {
+            let currentSlide = 0;
+            const totalSlides = $('.slide').length;
+            const $wrapper = $('#slides-wrapper');
+            const $dotsContainer = $('#nav-dots');
+            const $progressBar = $('#progress-bar');
+            let isScrolling = false;
+
+            for (let i = 0; i < totalSlides; i++) {
+                $dotsContainer.append(`<div class="nav-dot ${i === 0 ? 'active' : ''}" data-index="${i}"></div>`);
+            }
+
+            const $dots = $('.nav-dot');
+
+            // Modal Logic
+            $('#open-questions').on('click', function () {
+                $('#question-modal').addClass('active');
+            });
+            $('#close-modal, .modal-overlay').on('click', function (e) {
+                if (e.target === this || e.currentTarget === this) {
+                    $('#question-modal').removeClass('active');
+                }
+            });
+
+            function goToSlide(index) {
+                if (index < 0 || index >= totalSlides) return;
+
+                isScrolling = true;
+                currentSlide = index;
+                $dots.removeClass('active');
+                $($dots[currentSlide]).addClass('active');
+
+                const progress = ((currentSlide + 1) / totalSlides) * 100;
+                $progressBar.css('width', progress + '%');
+
+                const translateY = -currentSlide * 100;
+                $wrapper.css('transform', `translateY(${translateY}vh)`);
+
+                const $currentSlideEl = $('.slide').eq(currentSlide);
+                gsap.set('.slide-content', { opacity: 0, y: 30 });
+
+                gsap.to($currentSlideEl.find('.slide-content'), {
+                    opacity: 1, y: 0, duration: 1.0, delay: 0.3, ease: "power4.out"
+                });
+
+                if (currentSlide === 0) {
+                    gsap.fromTo('.slide-personality', { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 1, delay: 0.8 });
+                }
+
+                if (currentSlide === 2) {
+                    gsap.to('.academic-step', {
+                        opacity: 1, x: 0, duration: 0.8, stagger: 0.2, delay: 0.4, ease: "back.out(1.2)"
+                    });
+                } else {
+                    gsap.set('.academic-step', { opacity: 0, x: 10 });
+                }
+
+                setTimeout(() => { isScrolling = false; }, 1000);
+            }
+
+            $(window).on('wheel', function (e) {
+                if ($('#question-modal').hasClass('active')) return;
+                if (isScrolling) return;
+                if (Math.abs(e.originalEvent.deltaY) < 15) return;
+                if (e.originalEvent.deltaY > 0) goToSlide(currentSlide + 1);
+                else goToSlide(currentSlide - 1);
+            });
+
+            $(window).on('keydown', function (e) {
+                if (e.key === 'Escape' && $('#question-modal').hasClass('active')) {
+                    $('#question-modal').removeClass('active');
+                }
+                if ($('#question-modal').hasClass('active')) return;
+                if (isScrolling) return;
+                if (e.key === 'ArrowDown' || e.key === 'PageDown') goToSlide(currentSlide + 1);
+                else if (e.key === 'ArrowUp' || e.key === 'PageUp') goToSlide(currentSlide - 1);
+            });
+
+            $dots.on('click', function () {
+                if (isScrolling) return;
+                goToSlide(parseInt($(this).attr('data-index')));
+            });
+
+            $progressBar.css('width', (1 / totalSlides) * 100 + '%');
+            gsap.to('#slide-1 .slide-content', { opacity: 1, y: 0, duration: 1.5, delay: 0.5, ease: "power4.out" });
+        });
+    </script>
+</body>
+
+</html>
