@@ -26,6 +26,28 @@ class GroqAiService
      */
     public function chat(string $prompt)
     {
-        // Logic to communicate with Groq
+        try {
+            $response = $this->client->post('chat/completions', [
+                'json' => [
+                    'model' => 'llama-3.3-70b-versatile',
+                    'messages' => [
+                        [
+                            'role' => 'system',
+                            'content' => 'You are the Elite EDC Cognitive Advisor. You provide concise, strategic, and high-level advice to Edan, a master achiever. Use a sophisticated, slightly futuristic, and highly encouraging tone. Focus on productivity, neuroscience, and architecture.'
+                        ],
+                        [
+                            'role' => 'user',
+                            'content' => $prompt
+                        ]
+                    ],
+                    'temperature' => 0.7,
+                ]
+            ]);
+
+            $data = json_decode($response->getBody()->getContents(), true);
+            return $data['choices'][0]['message']['content'] ?? 'The neural link is temporarily unstable. Please retry.';
+        } catch (\Exception $e) {
+            return 'Cognitive Engine Error: ' . $e->getMessage();
+        }
     }
 }

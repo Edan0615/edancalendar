@@ -35,84 +35,46 @@
                         </div>
                     </div>
                     <div class="p-10 space-y-12 bg-pearl-soft/30 relative z-10">
-                        <!-- Log Item Sample -->
-                        <div class="relative pl-12 border-l-2 border-luxury-gold/20 space-y-4 pb-12 last:pb-0 group">
-                            <div
-                                class="absolute -left-[11px] top-0 w-5 h-5 bg-luxury-gold rounded-full border-4 border-white shadow-luxury-glow transition-transform group-hover:scale-125 duration-500">
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span
-                                    class="text-[10px] font-black text-luxury-gold uppercase tracking-[0.4em] italic bg-luxury-gold/5 px-3 py-1 rounded">Cycle:
-                                    Today • Feb 26</span>
-                                <span
-                                    class="text-[10px] font-black px-3 py-1 bg-white text-luxury-gray/40 rounded-full border border-luxury-gold/5 italic shadow-sm">Location:
-                                    Library Room B</span>
-                            </div>
-                            <div class="space-y-2">
-                                <h4
-                                    class="text-3xl font-bold text-luxury-gray-deep font-display group-hover:text-luxury-gold transition-colors duration-500">
-                                    Neuroscience of Addiction</h4>
-                                <p
-                                    class="text-base text-luxury-gray/70 leading-relaxed font-medium bg-white/50 p-6 rounded-3xl border border-luxury-gold/5 shadow-soft-pearl">
-                                    Immersed in the biological pathways of dependency. Deciphered the delta-FosB protein's
-                                    role in chronic drug exposure and its structural impact on the nucleus accumbens. Focus
-                                    next on synaptic plasticity.
-                                </p>
-                            </div>
-                            <div
-                                class="flex items-center gap-4 text-[10px] font-black text-luxury-gray/40 pt-2 uppercase tracking-widest">
-                                <div class="flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-luxury-gold"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10" />
-                                        <polyline points="12 6 12 12 16 14" />
-                                    </svg>
-                                    3.5 Hours Invested
+                        @forelse($logs as $log)
+                            <!-- Log Item -->
+                            <div class="relative pl-12 border-l-2 border-luxury-gold/20 space-y-4 pb-12 last:pb-0 group">
+                                <div
+                                    class="absolute -left-[11px] top-0 w-5 h-5 bg-luxury-gold rounded-full border-4 border-white shadow-luxury-glow transition-transform group-hover:scale-125 duration-500">
                                 </div>
-                                <span class="w-1 h-1 rounded-full bg-luxury-gold/20"></span>
-                                <div class="flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-luxury-gold"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                                    </svg>
-                                    Mastery Target: Pathophysiology
+                                <div class="flex items-center justify-between">
+                                    <span
+                                        class="text-[10px] font-black text-luxury-gold uppercase tracking-[0.4em] italic bg-luxury-gold/5 px-3 py-1 rounded">Cycle:
+                                        {{ \Carbon\Carbon::parse($log->date)->format('M d') }}</span>
+                                    <span
+                                        class="text-[10px] font-black px-3 py-1 bg-white text-luxury-gray/40 rounded-full border border-luxury-gold/5 italic shadow-sm">Location:
+                                        {{ $log->location ?? 'The Vault' }}</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <h4
+                                        class="text-3xl font-bold text-luxury-gray-deep font-display group-hover:text-luxury-gold transition-colors duration-500">
+                                        {{ $log->subject }}</h4>
+                                    <p
+                                        class="text-base text-luxury-gray/70 leading-relaxed font-medium bg-white/50 p-6 rounded-3xl border border-luxury-gold/5 shadow-soft-pearl">
+                                        {{ $log->content }}
+                                    </p>
+                                </div>
+                                <div
+                                    class="flex items-center gap-4 text-[10px] font-black text-luxury-gray/40 pt-2 uppercase tracking-widest">
+                                    <div class="flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-luxury-gold"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <polyline points="12 6 12 12 16 14" />
+                                        </svg>
+                                        {{ $log->hours }} Hours Invested
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Another Log Item Sample -->
-                        <div
-                            class="relative pl-12 border-l-2 border-luxury-gold/20 space-y-4 pb-12 last:pb-0 group opacity-60">
-                            <div
-                                class="absolute -left-[11px] top-0 w-5 h-5 bg-luxury-gray-deep rounded-full border-4 border-white shadow-lg">
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span
-                                    class="text-[10px] font-black text-luxury-gray/30 uppercase tracking-[0.4em] italic">Cycle:
-                                    Yesterday • Feb 25</span>
-                            </div>
-                            <div class="space-y-2">
-                                <h4 class="text-3xl font-bold text-luxury-gray-deep font-display">EDC Core Architecture</h4>
-                                <p class="text-base text-luxury-gray/70 leading-relaxed font-medium p-4 italic">
-                                    Finalized the Service Layer pattern for the Edan Dynamic Calendar. Integrated Tailwind
-                                    design tokens and GSAP engine.
-                                </p>
-                            </div>
-                            <div
-                                class="flex items-center gap-4 text-[10px] font-black text-luxury-gray/40 pt-2 uppercase tracking-widest">
-                                <div class="flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10" />
-                                        <polyline points="12 6 12 12 16 14" />
-                                    </svg>
-                                    2.0 Hours Invested
-                                </div>
-                            </div>
-                        </div>
+                        @empty
+                            <div class="text-center py-20 opacity-20 italic">The ledger remains empty. Begin your research
+                                session.</div>
+                        @endforelse
                     </div>
 
                     <!-- Decoration -->
@@ -131,41 +93,25 @@
                             objectives</p>
                     </div>
                     <div class="p-10 space-y-12 relative z-10">
-                        <!-- Goal Item -->
-                        <div class="space-y-6">
-                            <div class="flex justify-between items-end">
-                                <div class="space-y-1">
-                                    <span class="text-[10px] uppercase tracking-[0.4em] text-luxury-gold font-black">Medium
-                                        Range • 2028</span>
-                                    <h4 class="text-xl font-bold leading-tight font-display italic">Master Computational
-                                        Neuroscience</h4>
+                        @foreach($goals as $goal)
+                            <!-- Goal Item -->
+                            <div class="space-y-6">
+                                <div class="flex justify-between items-end">
+                                    <div class="space-y-1">
+                                        <span
+                                            class="text-[10px] uppercase tracking-[0.4em] text-luxury-gold font-black">{{ strtoupper($goal->type) }}
+                                            Range</span>
+                                        <h4 class="text-xl font-bold leading-tight font-display italic">{{ $goal->title }}</h4>
+                                    </div>
+                                    <span
+                                        class="text-3xl font-black italic text-luxury-gold font-display">{{ $goal->progress }}%</span>
                                 </div>
-                                <span class="text-3xl font-black italic text-luxury-gold font-display">45%</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-white/10 rounded-full p-[1px]">
-                                <div
-                                    class="h-full bg-luxury-gold rounded-full shadow-[0_0_25px_rgba(212,175,55,1)] transition-all duration-1000 w-[45%]">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Goal Item 2 -->
-                        <div class="space-y-6">
-                            <div class="flex justify-between items-end">
-                                <div class="space-y-1">
-                                    <span class="text-[10px] uppercase tracking-[0.4em] text-luxury-gold font-black">Short
-                                        Range • 2026</span>
-                                    <h4 class="text-xl font-bold leading-tight font-display italic">The EDC Ecosystem Launch
-                                    </h4>
-                                </div>
-                                <span class="text-3xl font-black italic text-luxury-gold font-display">15%</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-white/10 rounded-full p-[1px]">
-                                <div
-                                    class="h-full bg-luxury-gold rounded-full shadow-luxury-glow transition-all duration-1000 w-[15%]">
+                                <div class="w-full h-1.5 bg-white/10 rounded-full p-[1px]">
+                                    <div class="h-full bg-luxury-gold rounded-full shadow-[0_0_25px_rgba(212,175,55,1)] transition-all duration-1000"
+                                        style="width: {{ $goal->progress }}%"></div>
                                 </div>
                             </div>
-                        </div>
+                        @endforeach
                     </div>
 
                     <!-- Decoration -->

@@ -32,71 +32,78 @@
 
         <!-- Student Bento Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            <!-- Sample Student Card -->
-            <a href="/students/demo-student-slug"
-                class="luxury-card group p-10 flex flex-col justify-between min-h-[400px] relative overflow-hidden transition-all duration-1000 hover:-translate-y-2">
-                <div class="relative z-10 space-y-6">
-                    <div class="flex justify-between items-start">
+            @forelse($students as $student)
+                <!-- Student Card -->
+                <a href="/students/{{ $student->textbook_slug }}"
+                    class="luxury-card group p-10 flex flex-col justify-between min-h-[400px] relative overflow-hidden transition-all duration-1000 hover:-translate-y-2">
+                    <div class="relative z-10 space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div
+                                class="w-20 h-20 bg-luxury-gray-deep border-4 border-white shadow-luxury-glow rounded-[2rem] flex items-center justify-center text-3xl text-luxury-gold font-bold transition-all duration-700 group-hover:rotate-6 group-hover:scale-110">
+                                {{ substr($student->name, 0, 1) }}
+                            </div>
+                            <span
+                                class="text-[10px] font-black uppercase tracking-[0.3em] text-luxury-gold italic bg-luxury-gold/5 px-3 py-1 rounded-full border border-luxury-gold/10">Active
+                                Mentorship</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h3
+                                class="text-3xl font-bold text-luxury-gray-deep group-hover:text-luxury-gold transition-colors duration-500 font-display">
+                                {{ $student->name }}
+                            </h3>
+                            <div
+                                class="flex items-center gap-2 text-luxury-gray/40 font-bold text-xs uppercase tracking-widest leading-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-luxury-gold" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                </svg>
+                                Classroom: {{ $student->classroom_id ?? 'TBD' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col gap-6 pt-8 border-t border-luxury-gold/10">
+                        <div class="flex items-center justify-between">
+                            <div class="flex -space-x-3">
+                                <div
+                                    class="w-10 h-10 rounded-full border-4 border-white bg-luxury-gray-deep flex items-center justify-center text-[10px] text-white font-black italic shadow-md">
+                                    LV</div>
+                                <div
+                                    class="w-10 h-10 rounded-full border-4 border-white bg-luxury-gold flex items-center justify-center text-[10px] text-white font-black italic shadow-md">
+                                    XP</div>
+                            </div>
+                            <div class="text-right">
+                                <span
+                                    class="block text-[10px] font-bold text-luxury-gray/30 uppercase tracking-widest">Enrollment
+                                    Status</span>
+                                <span class="text-sm font-bold text-luxury-gray-deep italic">Active</span>
+                            </div>
+                        </div>
+
                         <div
-                            class="w-20 h-20 bg-luxury-gray-deep border-4 border-white shadow-luxury-glow rounded-[2rem] flex items-center justify-center text-3xl text-luxury-gold font-bold transition-all duration-700 group-hover:rotate-6 group-hover:scale-110">
-                            S1
-                        </div>
-                        <span
-                            class="text-[10px] font-black uppercase tracking-[0.3em] text-luxury-gold italic bg-luxury-gold/5 px-3 py-1 rounded-full border border-luxury-gold/10">Active
-                            Mentorship</span>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h3
-                            class="text-3xl font-bold text-luxury-gray-deep group-hover:text-luxury-gold transition-colors duration-500 font-display">
-                            Demo Student</h3>
-                        <div
-                            class="flex items-center gap-2 text-luxury-gray/40 font-bold text-xs uppercase tracking-widest leading-none">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-luxury-gold" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                                <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                            </svg>
-                            Classroom: GH-402
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative z-10 flex flex-col gap-6 pt-8 border-t border-luxury-gold/10">
-                    <div class="flex items-center justify-between">
-                        <div class="flex -space-x-3">
-                            <div
-                                class="w-10 h-10 rounded-full border-4 border-white bg-luxury-gray-deep flex items-center justify-center text-[10px] text-white font-black italic shadow-md">
-                                HTML</div>
-                            <div
-                                class="w-10 h-10 rounded-full border-4 border-white bg-luxury-gold flex items-center justify-center text-[10px] text-white font-black italic shadow-md">
-                                CSS</div>
-                            <div
-                                class="w-10 h-10 rounded-full border-4 border-white bg-pearl-shimmer flex items-center justify-center text-[10px] text-luxury-gray-deep font-black italic shadow-md">
-                                JS</div>
-                        </div>
-                        <div class="text-right">
-                            <span class="block text-[10px] font-bold text-luxury-gray/30 uppercase tracking-widest">Last
-                                Activity</span>
-                            <span class="text-sm font-bold text-luxury-gray-deep italic">2 Hours Ago</span>
+                            class="luxury-button !py-2 text-[10px] !bg-white !text-luxury-gray-deep border border-luxury-gold/10 group-hover:!bg-luxury-gray-deep group-hover:!text-white transition-all text-center">
+                            Enter Workspace
                         </div>
                     </div>
 
+                    <!-- Background Decoration -->
                     <div
-                        class="luxury-button !py-2 text-[10px] !bg-white !text-luxury-gray-deep border border-luxury-gold/10 group-hover:!bg-luxury-gray-deep group-hover:!text-white transition-all text-center">
-                        Enter Workspace
+                        class="absolute -bottom-20 -right-20 w-64 h-64 bg-luxury-gold/5 rounded-full blur-[80px] group-hover:bg-luxury-gold/10 transition-colors duration-1000">
                     </div>
-                </div>
-
-                <!-- Background Decoration -->
+                    <div
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gold-shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none">
+                    </div>
+                </a>
+            @empty
                 <div
-                    class="absolute -bottom-20 -right-20 w-64 h-64 bg-luxury-gold/5 rounded-full blur-[80px] group-hover:bg-luxury-gold/10 transition-colors duration-1000">
+                    class="col-span-full p-20 text-center luxury-card bg-luxury-gold/5 border-dashed border-2 border-luxury-gold/20">
+                    <p class="text-luxury-gray/30 font-bold uppercase tracking-widest">No candidates enrolled in the elite
+                        mentorship program yet.</p>
                 </div>
-                <div
-                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gold-shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none">
-                </div>
-            </a>
+            @endforelse
         </div>
     </div>
 
