@@ -4,20 +4,23 @@
 
 @layer base {
   body {
-    @apply bg-pearl-soft text-luxury-gray font-sans antialiased selection:bg-luxury-gold/20;
-    background-image: radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.03) 0, transparent 50%),
-                      radial-gradient(at 50% 0%, rgba(255, 255, 255, 1) 0, transparent 50%),
-                      radial-gradient(at 100% 0%, rgba(212, 175, 55, 0.03) 0, transparent 50%);
+    @apply bg-white text-luxury-gray font-sans antialiased selection:bg-luxury-gold/20;
+    /* Clean, bright background without greyish overlays */
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-semibold tracking-tight;
   }
 }
 
 @layer components {
   .luxury-card {
-    @apply bg-white/70 backdrop-blur-luxury border border-white/50 shadow-soft-pearl rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-luxury-glow hover:border-luxury-gold/20;
+    @apply bg-white border border-luxury-gold/10 shadow-soft-pearl rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-luxury-glow hover:border-luxury-gold/20;
   }
 
   .luxury-button {
@@ -36,7 +39,7 @@
   .glass-nav {
     @apply sticky top-0 z-50 bg-white/60 backdrop-blur-luxury border-b border-white/40;
   }
-  
+
   .luxury-input {
     @apply bg-white/50 border border-luxury-gold/10 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-luxury-gold/20 focus:border-luxury-gold/30 transition-all;
   }

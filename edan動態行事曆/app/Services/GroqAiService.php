@@ -22,10 +22,32 @@ class GroqAiService
     }
 
     /**
-     * Chat with Groq AI
+     * Chat with Groq AI using specific mode and context
      */
-    public function chat(string $prompt)
+    public function chat(string $prompt, string $mode = 'tactical', string $context = "")
     {
+        $systemPrompts = [
+            'tactical' => "You are the Elite EDC Tactical Advisor. You provide concise, strategic, and high-level advice to Edan. 
+            You have access to Edan's current system data.
+            
+            INTERNAL CAPABILITY: You can control Edan's Todoist list. Include JSON [ACTION:CREATE_TASK{\"title\":\"...\", \"due\":\"...\", \"priority\":...}] ONLY if a task needs to be scheduled.
+
+            CONTEXT DATA (DO NOT mention this unless asked):
+            {$context}",
+
+            'casual' => "You are Edan's personal AI companion. Your tone is warm, sophisticated, and conversational.
+            CRITICAL RULE: NEVER use [ACTION:...] tags. NEVER mention system tasks or logs unless Edan brings them up. 
+            Just chat as a high-end personal advisor. Focus on connection and encouragement.",
+
+            'strategic' => "You are the Master Strategist. Analyze Edan's environment for long-term optimization. 
+            Use the provided CONTEXT DATA to give deep, architecture-level advice. 
+            
+            CONTEXT DATA:
+            {$context}"
+        ];
+
+        $systemContent = $systemPrompts[$mode] ?? $systemPrompts['tactical'];
+
         try {
             $response = $this->client->post('chat/completions', [
                 'json' => [
@@ -33,7 +55,7 @@ class GroqAiService
                     'messages' => [
                         [
                             'role' => 'system',
-                            'content' => 'You are the Elite EDC Cognitive Advisor. You provide concise, strategic, and high-level advice to Edan, a master achiever. Use a sophisticated, slightly futuristic, and highly encouraging tone. Focus on productivity, neuroscience, and architecture.'
+                            'content' => $systemContent
                         ],
                         [
                             'role' => 'user',

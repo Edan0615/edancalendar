@@ -44,62 +44,32 @@
                         <span class="text-[10px] font-bold uppercase tracking-widest text-luxury-gray/40">Live Sync</span>
                     </div>
                 </div>
-                <div class="h-[600px] w-full bg-pearl-soft/50 rounded-b-3xl overflow-hidden relative group">
-                    <!-- iFrame Placeholder -->
-                    <div
-                        class="absolute inset-0 bg-white/40 backdrop-blur-sm z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <p class="text-luxury-gold font-bold uppercase tracking-widest text-sm italic">Click to expand
-                            calendar</p>
-                    </div>
-                    <!-- Simulating iFrame -->
-                    <div
-                        class="absolute inset-0 flex flex-col items-center justify-center text-luxury-gray/30 p-12 text-center">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Google_Calendar_icon_%282020%29.svg/512px-Google_Calendar_icon_%282020%29.svg.png"
-                            class="w-16 h-16 mb-6 opacity-20 grayscale" alt="">
-                        <p class="text-lg font-bold">Awaiting OAuth2 Handshake</p>
-                        <p class="text-sm max-w-xs mx-auto">Connect your Google account in the <a href="#"
-                                class="text-luxury-gold hover:underline">Integrations Panel</a> to visualize your schedule.
-                        </p>
-                    </div>
+                <div class="h-[600px] w-full bg-white rounded-b-3xl overflow-hidden relative group">
+                    @if(env('GOOGLE_CALENDAR_IFRAME_URL'))
+                        <iframe 
+                            src="{{ env('GOOGLE_CALENDAR_IFRAME_URL') }}&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&showTz=0&bgcolor=%23ffffff" 
+                            style="border-width:0" 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0" 
+                            scrolling="no"
+                            class="opacity-90 hover:opacity-100 transition-opacity duration-500">
+                        </iframe>
+                    @else
+                        <!-- Placeholder if URL is missing -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-luxury-gray/30 p-12 text-center bg-pearl-soft/50">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Google_Calendar_icon_%282020%29.svg/512px-Google_Calendar_icon_%282020%29.svg.png"
+                                class="w-16 h-16 mb-6 opacity-20 grayscale" alt="">
+                            <p class="text-lg font-bold">Integrated Calendar Offline</p>
+                            <p class="text-sm max-w-xs mx-auto">Please add <code class="text-luxury-gold">GOOGLE_CALENDAR_IFRAME_URL</code> to your <code class="text-luxury-gold">.env</code> to activate the neural schedule visualization.</p>
+                        </div>
+                    @endif
                 </div>
             </div>
 
-            <!-- Todoist Tasks Card (Sidebar style in Grid) -->
+            <!-- Todoist Tasks Card (Vue Dynamic Hub) -->
             <div class="md:col-span-4 flex flex-col gap-8">
-                <div class="luxury-card flex-1 flex flex-col">
-                    <div class="p-6 border-b border-luxury-gold/10 flex items-center justify-between">
-                        <h3 class="text-xl font-bold flex items-center gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-luxury-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
-                            Priority Queue
-                        </h3>
-                        <div class="w-8 h-8 rounded-full bg-luxury-gold/10 flex items-center justify-center text-luxury-gold font-bold text-xs ring-2 ring-white">
-                            {{ $tasks->count() }}
-                        </div>
-                    </div>
-                    <div class="p-6 flex-1 overflow-y-auto space-y-8 max-h-[500px]">
-                        @foreach(['Development', 'Academic', 'Strategy'] as $category)
-                        <div class="space-y-4">
-                            <h4 class="text-[10px] font-black text-luxury-gray/30 uppercase tracking-[0.2em] flex items-center gap-2">
-                                <span class="w-5 h-[1px] bg-luxury-gold/30"></span>
-                                {{ $category }}
-                            </h4>
-                            <div class="space-y-3">
-                                @forelse($tasks->where('category', $category) as $task)
-                                <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/50 border border-luxury-gold/5 hover:border-luxury-gold/20 transition-all group">
-                                    <div class="mt-1 w-5 h-5 rounded-lg border-2 border-luxury-gold/20 flex-shrink-0 group-hover:bg-luxury-gold/10 transition-colors"></div>
-                                    <div>
-                                        <span class="text-sm font-bold text-luxury-gray-deep block">{{ $task->title }}</span>
-                                        <span class="text-[10px] font-bold text-luxury-gold/60">Weight: {{ $task->weight }}</span>
-                                    </div>
-                                </div>
-                                @empty
-                                <div class="text-[10px] italic text-luxury-gray/20 pl-7">No active missions in this sector.</div>
-                                @endforelse
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
+                <todoist-deck></todoist-deck>
 
                 <!-- Mini Vision Widget -->
                 @php 
@@ -120,77 +90,79 @@
             </div>
         </div>
 
-        <!-- AI Floating Assistant Snippet (Large) -->
-        <div class="luxury-card p-10 bg-white border-2 border-luxury-gold/5 relative group">
-            <div class="flex flex-col md:flex-row gap-10 items-center">
-                <div class="w-24 h-24 rounded-3xl bg-luxury-gray-deep flex items-center justify-center flex-shrink-0 shadow-luxury-glow group-hover:scale-110 transition-transform duration-700">
+        <!-- AI Floating Assistant (Interactive) -->
+        <div class="luxury-card p-10 bg-white border-2 border-luxury-gold/5 relative group overflow-hidden">
+            <!-- AI interface code omitted for brevity but keeping structure -->
+            <div class="flex flex-col lg:flex-row gap-10 items-start">
+                <div class="w-24 h-24 rounded-3xl bg-luxury-gray-deep flex items-center justify-center flex-shrink-0 shadow-luxury-glow">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-luxury-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg>
                 </div>
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <span class="px-2 py-1 rounded bg-luxury-gold text-white text-[10px] font-bold uppercase italic tracking-widest">Groq Engine v1</span>
-                        <h3 class="text-2xl font-bold text-luxury-gray-deep font-display">Elite Cognitive Advisor</h3>
+                <div class="space-y-6 flex-1 w-full">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2 py-1 rounded bg-luxury-gold text-white text-[10px] font-bold uppercase italic tracking-widest">Cognitive Advisor</span>
+                            <h3 class="text-2xl font-bold text-luxury-gray-deep font-display">Elite Neural Link</h3>
+                        </div>
+                        
+                        <!-- AI Mode Selector -->
+                        <div class="flex bg-pearl-soft p-1 rounded-xl border border-luxury-gold/10 self-start">
+                            <button onclick="setAiMode('tactical')" id="mode-tactical" class="ai-mode-btn active px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">Tactical</button>
+                            <button onclick="setAiMode('casual')" id="mode-casual" class="ai-mode-btn px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all opacity-40 hover:opacity-100">Casual</button>
+                            <button onclick="setAiMode('strategic')" id="mode-strategic" class="ai-mode-btn px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all opacity-40 hover:opacity-100">Strategic</button>
+                        </div>
+
+                        <div id="ai-status" class="hidden">
+                            <span class="flex h-3 w-3 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-luxury-gold opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-luxury-gold"></span>
+                            </span>
+                        </div>
                     </div>
-                    @php
-                        $latestSubjects = $logs->pluck('subject')->unique()->implode(', ');
-                    @endphp
-                    <p class="text-lg text-luxury-gray/70 font-medium italic leading-relaxed">
-                        @if($logs->isNotEmpty())
-                            "Edan, your recent analysis of <span class="text-luxury-gray-deep font-bold underline decoration-luxury-gold decoration-2">{{ $latestSubjects }}</span> suggests a high cognitive load. I recommend a brief strategic pause to optimize synaptic consolidation."
-                        @else
-                            "Standing by for initialization. Record your first study session to activate the elite cognitive feedback loop."
-                        @endif
-                    </p>
+                    
+                    <div id="ai-response-container" class="min-h-[80px] p-6 rounded-2xl bg-pearl-soft/30 border border-luxury-gold/5 italic text-lg text-luxury-gray/70 leading-relaxed transition-all duration-500">
+                        "Elite Neural Link established. Selecting <span id="current-mode-display" class="text-luxury-gold font-bold">TACTICAL</span> parameters for mission execution."
+                    </div>
+
+                    <div class="relative">
+                        <input type="text" id="ai-chat-input" 
+                            class="luxury-input w-full pr-16 py-4" 
+                            placeholder="Awaiting command..."
+                            onkeypress="if(event.key === 'Enter') sendAiCommand()">
+                        <button onclick="sendAiCommand()" class="absolute right-4 top-1/2 -translate-y-1/2 text-luxury-gold hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
+            <style>
+                .ai-mode-btn.active {
+                    background: white;
+                    color: var(--luxury-gray-deep);
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+                    opacity: 1 !important;
+                }
+            </style>
+            <!-- Decorative neural background -->
+            <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-luxury-gold/5 rounded-full blur-3xl -z-10"></div>
         </div>
     </div>
 
     <!-- CAPTURE TASK MODAL -->
-    <div id="task-modal"
-        class="fixed inset-0 z-[100] hidden bg-luxury-gray-deep/20 backdrop-blur-md flex items-center justify-center p-6 transition-all duration-500 opacity-0">
-        <div class="luxury-card w-full max-w-lg p-10 space-y-8 translate-y-10 transition-all duration-500">
+    <div id="task-modal" class="fixed inset-0 z-[100] hidden bg-luxury-gray-deep/40 backdrop-blur-md flex items-center justify-center p-6">
+        <div class="luxury-card w-full max-w-lg p-10 space-y-8 animate-in zoom-in-95 duration-300">
             <div class="flex items-center justify-between">
                 <h3 class="text-2xl font-bold text-luxury-gray-deep tracking-tight">Capture Mission</h3>
-                <button onclick="toggleModal('task-modal')"
-                    class="p-2 hover:bg-luxury-gold/10 rounded-full transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-luxury-gray/40" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 6 6 18" />
-                        <path d="m6 6 12 12" />
-                    </svg>
+                <button onclick="toggleModal('task-modal')" class="p-2 hover:bg-luxury-gold/10 rounded-full transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-luxury-gray/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
                 </button>
             </div>
-
             <div class="space-y-6">
+                <!-- Simple capture form -->
                 <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-widest text-luxury-gray/40 ml-1">Task
-                        Description</label>
-                    <input type="text" class="luxury-input w-full" placeholder="What needs to be done?">
+                    <label class="text-xs font-bold uppercase tracking-widest text-luxury-gray/40 ml-1">Task Description</label>
+                    <input type="text" class="luxury-input w-full" placeholder="Project details...">
                 </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="space-y-2">
-                        <label class="text-xs font-bold uppercase tracking-widest text-luxury-gray/40 ml-1">Category</label>
-                        <select class="luxury-input w-full appearance-none">
-                            <option>App Dev</option>
-                            <option>Study</option>
-                            <option>Personal</option>
-                        </select>
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-xs font-bold uppercase tracking-widest text-luxury-gray/40 ml-1">Priority</label>
-                        <select class="luxury-input w-full appearance-none">
-                            <option>Normal</option>
-                            <option>High</option>
-                            <option>Urgent</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button class="luxury-button w-full py-4 font-bold uppercase tracking-widest text-sm shadow-luxury-glow">
-                    Deploy to Todoist
-                </button>
+                <button class="luxury-button w-full py-4 font-bold uppercase tracking-widest text-sm shadow-luxury-glow">Deploy Intelligence</button>
             </div>
         </div>
     </div>
@@ -198,20 +170,85 @@
     <script>
         function toggleModal(id) {
             const modal = document.getElementById(id);
-            const content = modal.querySelector('.luxury-card');
-
             if (modal.classList.contains('hidden')) {
                 modal.classList.remove('hidden');
-                setTimeout(() => {
-                    modal.classList.remove('opacity-0');
-                    content.classList.remove('translate-y-10');
-                }, 10);
+                modal.classList.add('flex');
             } else {
-                modal.classList.add('opacity-0');
-                content.classList.add('translate-y-10');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        let currentAiMode = 'tactical';
+
+        function setAiMode(mode) {
+            currentAiMode = mode;
+            document.querySelectorAll('.ai-mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('opacity-40');
+            });
+            const activeBtn = document.getElementById(`mode-${mode}`);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('opacity-40');
+            
+            const modeDisplay = document.getElementById('current-mode-display');
+            if (modeDisplay) modeDisplay.innerText = mode.toUpperCase();
+            
+            const container = document.getElementById('ai-response-container');
+            const placeholderMap = {
+                'tactical': "Tactical Mode: Neural link focused on mission logs and Todoist deployment.",
+                'casual': "Casual Mode: Protocols relaxed. Standing by for general cognitive exchange.",
+                'strategic': "Strategic Mode: Analyzing long-term architecture and systemic optimization."
+            };
+            container.innerHTML = `"${placeholderMap[mode]}"`;
+        }
+
+        async function sendAiCommand() {
+            const input = document.getElementById('ai-chat-input');
+            const container = document.getElementById('ai-response-container');
+            const status = document.getElementById('ai-status');
+            const prompt = input.value.trim();
+
+            if (!prompt) return;
+
+            input.value = '';
+            input.disabled = true;
+            status.classList.remove('hidden');
+            
+            container.innerHTML = `<div class="flex items-center gap-4 animate-pulse text-luxury-gold">
+                <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Synchronizing Neural Core...</span>
+            </div>`;
+
+            try {
+                const response = await axios.post("{{ route('ai.chat') }}", {
+                    prompt: prompt,
+                    mode: currentAiMode
+                });
+
+                container.classList.add('opacity-0');
                 setTimeout(() => {
-                    modal.classList.add('hidden');
-                }, 500);
+                    container.innerHTML = `"${response.data.answer}"`;
+                    container.classList.remove('opacity-0');
+                }, 300);
+                
+                if (response.data.action) {
+                    const toast = document.createElement('div');
+                    toast.className = "fixed bottom-10 right-10 z-[200] bg-luxury-gray-deep text-luxury-gold p-6 rounded-2xl shadow-luxury-glow flex items-center gap-4 animate-bounce";
+                    toast.innerHTML = `<span>${response.data.action}</span>`;
+                    document.body.appendChild(toast);
+                    setTimeout(() => toast.remove(), 5000);
+                }
+            } catch (error) {
+                container.innerHTML = "Neural Link Severed.";
+                console.error(error);
+            } finally {
+                input.disabled = false;
+                status.classList.add('hidden');
+                input.focus();
             }
         }
     </script>

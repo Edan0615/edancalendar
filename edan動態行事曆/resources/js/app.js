@@ -7,12 +7,15 @@ const app = createApp({});
 // Global GSAP Exposure
 window.gsap = gsap;
 
-// Import Components here later
-// ...
+// Import Components
+import TodoistDeck from './components/TodoistDeck.vue';
+
+app.component('todoist-deck', TodoistDeck);
 
 app.mount('#app');
 
-// Page Entrance Animations
+/* 
+// Disabled per user feedback: GSAP causing faded/greyish entrance feeling
 document.addEventListener('DOMContentLoaded', () => {
     gsap.from('.luxury-card', {
         duration: 1.2,
@@ -30,3 +33,4 @@ document.addEventListener('DOMContentLoaded', () => {
         ease: 'power3.out'
     });
 });
+*/

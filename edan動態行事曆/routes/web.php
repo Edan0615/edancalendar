@@ -36,6 +36,10 @@ Route::middleware(['auth'])->group(function () {
 
     // Data Routes (Ajax/Axios)
     Route::prefix('data')->group(function () {
+        Route::get('/todoist-tasks', [PageController::class, 'getTodoistTasks']);
+        Route::post('/todoist-tasks', [PageController::class, 'storeTodoistTask']);
+        Route::patch('/todoist-tasks/{id}', [PageController::class, 'updateTodoistTask']);
+        Route::delete('/todoist-tasks/{id}', [PageController::class, 'deleteTodoistTask']);
         Route::get('/tasks', [TaskController::class, 'index']);
         Route::get('/students', [StudentController::class, 'ajaxIndex']);
         Route::post('/study-logs', [StudyLogController::class, 'store'])->name('study-logs.store');
